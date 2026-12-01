@@ -29,6 +29,9 @@
   --pine:#173A2F; --pine2:#2B5345; --signal:#FF6B1A; --river:#2C6E91; --warn:#C0392B;
   --bg:#EEF2EB; --surface:#FBFCFA; --fg:#15302A; --mute:#5D7068; --line:#CBD6C7;
   --soft:#E2E9DE; --shade:rgba(21,48,42,.07);
+  /* Тост: свои цвета, не от --pine — в тёмной теме --pine светлый, и белый
+     текст на нём не читался. */
+  --toast-bg:#173A2F; --toast-fg:#FFFFFF;
   --ff-d:'Unbounded',ui-sans-serif,system-ui,sans-serif;
   --ff-b:'Golos Text','Helvetica Neue',ui-sans-serif,system-ui,sans-serif;
   --ff-m:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -37,10 +40,12 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0D1C18; --surface:#13271F; --fg:#E6EDE7; --mute:#9BB0A4; --line:#2B463B;
-  --soft:#18312A; --shade:rgba(0,0,0,.4); --pine:#DCE7DC; --pine2:#9DBCAC; color-scheme:dark; } }
+  --soft:#18312A; --shade:rgba(0,0,0,.4); --pine:#DCE7DC; --pine2:#9DBCAC;
+  --toast-bg:#E6EDE7; --toast-fg:#13271F; color-scheme:dark; } }
 :root[data-theme="dark"]{
   --bg:#0D1C18; --surface:#13271F; --fg:#E6EDE7; --mute:#9BB0A4; --line:#2B463B;
-  --soft:#18312A; --shade:rgba(0,0,0,.4); --pine:#DCE7DC; --pine2:#9DBCAC; color-scheme:dark; }
+  --soft:#18312A; --shade:rgba(0,0,0,.4); --pine:#DCE7DC; --pine2:#9DBCAC;
+  --toast-bg:#E6EDE7; --toast-fg:#13271F; color-scheme:dark; }
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -194,7 +199,7 @@ ul.pts li.no::before{background:var(--warn);border-radius:1px}
 @media (max-width:620px){ .self,.msgs .self{margin-left:0} }
 
 footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:12.5px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--pine);color:#fff;
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--toast-bg);color:var(--toast-fg);
   padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
