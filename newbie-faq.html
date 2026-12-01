@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вопросы новичков</title>
+<meta name="description" content="Ответы на вопросы новичков ПСО «ЛизаАлерт» Ростовской области: как откликнуться на поиск, что взять с собой, как проходит обучение и что значит РВП.">
+<meta name="theme-color" content="#173A2F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13271F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ПСО «ЛизаАлерт» Ростовская область">
+<meta property="og:title" content="Вопросы новичков — ПСО «ЛизаАлерт» Ростовская область">
+<meta property="og:description" content="Короткие ответы на то, что чаще всего спрашивают в первые месяцы в отряде.">
+<meta property="og:url" content="https://dimarybalkin.github.io/la-recruits/newbie-faq.html">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<title>Вопросы новичков — ЛизаАлерт Ростов</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 32 L13 5 L31 20 Z M55 32 L51 5 L33 20 Z' fill='%23F27A2E' stroke='%23F27A2E' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M15 24 L17 13 L25 19 Z M49 24 L47 13 L39 19 Z' fill='%23FFE1C7' stroke='%23FFE1C7' stroke-width='2' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='38' rx='25' ry='21' fill='%23F27A2E'/%3E%3Cpath d='M7 40 Q20 35 32 46 Q44 35 57 40 Q53 59 32 59 Q11 59 7 40 Z' fill='%23FFF7EE'/%3E%3Cpath d='M19 36 Q23.5 31 28 36 M36 36 Q40.5 31 45 36' fill='none' stroke='%232A1A12' stroke-width='3.2' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='46' rx='3.8' ry='2.8' fill='%232A1A12'/%3E%3Ccircle cx='15.5' cy='45' r='3.2' fill='%23FF8F8F' opacity='.75'/%3E%3Ccircle cx='48.5' cy='45' r='3.2' fill='%23FF8F8F' opacity='.75'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +73,14 @@ header p.lede{color:#BCCFC2;margin-top:14px;max-width:58ch;font-size:15px}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--pine2);border-color:var(--pine2);color:#0D1C18} }
 :root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--pine2);border-color:var(--pine2);color:#0D1C18}
 .chip:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+/* На телефоне чипы не переносятся на 3–4 строки, а прокручиваются в одну.
+   Липкая панель остаётся компактной, и список не уезжает вниз. */
+@media (max-width:720px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+}
 
 main{padding-block:clamp(20px,3.5vw,32px) 60px}
 .catname{font-family:var(--ff-d);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);
@@ -88,9 +106,19 @@ main{padding-block:clamp(20px,3.5vw,32px) 60px}
 .qa .nb{margin-top:13px;font-size:13px;color:var(--mute);border-left:2px solid var(--signal);padding-left:12px;line-height:1.45}
 .qa a{color:var(--river);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .qa a:hover{text-decoration-thickness:2px}
+.qa .qlink{margin-top:14px;border:1px solid var(--line);background:transparent;color:var(--mute);
+  border-radius:999px;padding:5px 12px;font:500 12px var(--ff-b);cursor:pointer;transition:.18s}
+.qa .qlink:hover{border-color:var(--signal);color:var(--signal)}
+.qa .qlink:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 
 .empty{text-align:center;color:var(--mute);padding:40px 16px;font-size:15px}
-.count{font-size:12.5px;color:var(--mute);margin-top:10px}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-top:9px}
+.count{font-size:12.5px;color:var(--mute)}
+.qacts{display:flex;gap:14px;flex-wrap:wrap}
+.qacts button{border:0;background:none;padding:0;color:var(--mute);font:500 12px var(--ff-b);
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.qacts button:hover{color:var(--fg);text-decoration-color:var(--signal)}
+.qacts button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:3px}
 
 .ask{margin-top:34px;background:var(--pine);color:#EDF3EE;border-radius:14px;padding:clamp(18px,3vw,26px)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ask{background:#18312A;color:var(--fg)} }
@@ -123,7 +151,13 @@ mark{background:color-mix(in srgb, var(--signal) 35%, transparent);color:inherit
     <button type="button" id="clr" aria-label="Очистить поиск" hidden>×</button>
   </label>
   <div class="chips" id="chips"></div>
-  <div class="count" id="count"></div>
+  <div class="meta">
+    <span class="count" id="count"></span>
+    <span class="qacts">
+      <button type="button" id="expand">Развернуть все</button>
+      <button type="button" id="collapse">Свернуть все</button>
+    </span>
+  </div>
 </div></div>
 
 <main class="wrap">
@@ -400,6 +434,57 @@ function plain(html){
 
 var list=$('#list'), activeCat=null, query='';
 
+/* ---------- постоянные ссылки на вопросы ----------
+   id карточки — транслит текста вопроса: ссылка переживает перестановку
+   списка и правку ответов, ломается только при смене формулировки вопроса. */
+var TR={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i',
+  'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u',
+  'ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+function slug(s){
+  return s.toLowerCase().replace(/[а-яё]/g,function(c){return TR[c]||'';})
+          .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'vopros';
+}
+var IDS=(function(){
+  var seen={}, out=[];
+  FAQ.forEach(function(item){
+    var base=slug(item[1]), id=base, n=1;
+    while(seen[id]){ n++; id=base+'-'+n; }
+    seen[id]=1; out.push(id);
+  });
+  return out;
+})();
+var openIds={};   /* id раскрытых карточек */
+
+function low(s){ return String(s).toLowerCase().replace(/ё/g,'е'); }
+function norm(s){ return low(s).replace(/\s+/g,' ').trim(); }
+function selfUrl(){ return location.href.split('#')[0]; }
+function baseUrl(){ return selfUrl().split('?')[0]; }
+function setHash(id){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+function clearHash(){ try{ history.replaceState(null,'',selfUrl()); }catch(e){} }
+function copyText(text, btn){
+  var old=btn.textContent;
+  var done=function(){
+    btn.textContent='Ссылка скопирована';
+    setTimeout(function(){ btn.textContent=old; },1500);
+  };
+  var fallback=function(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.append(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    ta.remove(); done();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+function scrollToCard(card){
+  var ctl=document.querySelector('.ctl');
+  var off=(ctl?ctl.offsetHeight:0)+12;
+  var y=card.getBoundingClientRect().top+(window.pageYOffset||0)-off;
+  window.scrollTo(0, Math.max(0,y));
+}
+
 (function(){
   var box=$('#chips');
   var all=el('button','chip','Все вопросы'); all.type='button'; all.setAttribute('aria-pressed','true');
@@ -420,28 +505,41 @@ var list=$('#list'), activeCat=null, query='';
 
 function render(){
   list.innerHTML='';
-  var q=query.trim().toLowerCase();
+  var q=norm(query);
   var shown=0, lastCat=null;
   FAQ.forEach(function(item, idx){
     var cat=item[0], question=item[1], answer=sub(item[2]), tags=item[3];
+    var catName=(CATS.filter(function(c){return c[0]===cat;})[0]||['',cat])[1];
     if(activeCat && cat!==activeCat) return;
     if(q){
-      var hay=(question+' '+plain(answer)+' '+tags).toLowerCase();
+      var hay=norm(question+' '+catName+' '+plain(answer)+' '+tags);
       if(hay.indexOf(q)===-1) return;
     }
     if(cat!==lastCat && !q){
-      var name=CATS.filter(function(c){return c[0]===cat;})[0];
-      list.append(el('div','catname', name?name[1]:''));
+      list.append(el('div','catname', catName));
       lastCat=cat;
     }
     shown++;
+    var cardId='q-'+IDS[idx];
     var card=el('div','q');
+    card.id=cardId;
+    var isOpen=!!openIds[cardId];
+    if(isOpen) card.classList.add('open');
     var head=el('button','qh','<span>'+hl(question,q)+'</span><span class="chev">▾</span>');
-    head.type='button'; head.setAttribute('aria-expanded','false');
+    head.type='button'; head.setAttribute('aria-expanded', isOpen?'true':'false');
     var body=el('div','qa', answer);
+    body.id=cardId+'-body';
+    head.setAttribute('aria-controls', body.id);
+    var link=el('button','qlink','Ссылка на вопрос');
+    link.type='button';
+    link.addEventListener('click',function(){ copyText(baseUrl()+'#'+cardId, link); });
+    body.append(link);
     head.addEventListener('click',function(){
-      var on=card.classList.toggle('open');
+      var on=!openIds[cardId];
+      if(on) openIds[cardId]=1; else delete openIds[cardId];
+      card.classList.toggle('open', on);
       head.setAttribute('aria-expanded', on?'true':'false');
+      if(on) setHash(cardId); else if(location.hash==='#'+cardId) clearHash();
     });
     card.append(head, body);
     list.append(card);
@@ -454,18 +552,53 @@ function render(){
 
 function hl(text, q){
   if(!q) return esc(text);
-  var i=text.toLowerCase().indexOf(q);
+  var i=low(text).indexOf(q);
   if(i===-1) return esc(text);
   return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
 }
 function esc(t){ return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
 
 var input=$('#q'), clr=$('#clr');
+var q0=null;
+try{ q0=new URLSearchParams(location.search).get('q'); }catch(e){}
+if(q0){ input.value=q0; query=q0; clr.hidden=false; }
+
 input.addEventListener('input',function(){
   query=input.value; clr.hidden=!query; render();
 });
 clr.addEventListener('click',function(){ input.value=''; query=''; clr.hidden=true; input.focus(); render(); });
+
+$('#expand').addEventListener('click',function(){
+  list.querySelectorAll('.q').forEach(function(c){
+    c.classList.add('open'); openIds[c.id]=1;
+    var h=c.querySelector('.qh'); if(h) h.setAttribute('aria-expanded','true');
+  });
+});
+$('#collapse').addEventListener('click',function(){
+  list.querySelectorAll('.q').forEach(function(c){
+    c.classList.remove('open'); delete openIds[c.id];
+    var h=c.querySelector('.qh'); if(h) h.setAttribute('aria-expanded','false');
+  });
+  clearHash();
+});
+
+function applyHash(){
+  var id=location.hash.replace(/^#/,'');
+  if(!id) return;
+  var card=document.getElementById(id);
+  if(!card || !card.classList.contains('q')) return;
+  openIds[id]=1;
+  card.classList.add('open');
+  var h=card.querySelector('.qh'); if(h) h.setAttribute('aria-expanded','true');
+  scrollToCard(card);
+}
+
+/* ссылка вида …#q-… открывает нужный вопрос сразу после загрузки */
+var startHash=location.hash.replace(/^#/,'');
+if(startHash) openIds[startHash]=1;
 render();
+if(startHash) applyHash();
+window.addEventListener('hashchange',applyHash);
 })();
 </script>
 </body>
