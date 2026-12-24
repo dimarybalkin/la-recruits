@@ -21,24 +21,30 @@ window.LA_EVENTS = {
     {date:'2026-11-07', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2026-11-26', kind:'obl',  title:'Новичковая',            city:'Каменск-Шахтинский'},
     {date:'2026-11-28', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
+
     {date:'2026-12-05', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2026-12-12', kind:'obl',  title:'Новичковая',            city:'Новочеркасск'},
     {date:'2026-12-19', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
     {date:'2026-12-20', kind:'fld',  title:'Полевая тренировка',    place:'роща СКА', time:'10:00–19:00'},
-    {date:'2027-01-16', kind:'city', title:'Городская лекция',      place:'РИНХ'},
-    {date:'2027-01-23', kind:'obl',  title:'Новичковая',            city:'Волгодонск'},
-    {date:'2027-01-30', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
+
+    {date:'2027-01-23', kind:'nov',  title:'Новичковая',            city:'РИНХ'},
+    {date:'2027-01-30', kind:'city', title:'Городская лекция',      place:'РИНХ'},
+    {date:'2027-01-31', kind:'obl',  title:'Новичковая',            city:'Волгодонск'},
+
     {date:'2027-02-06', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2027-02-14', kind:'fld',  title:'Полевая тренировка',    place:'роща СКА', time:'10:00–19:00'},
     {date:'2027-02-20', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
     {date:'2027-02-27', kind:'obl',  title:'Новичковая',            city:'Азов'},
+
     {date:'2027-03-06', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2027-03-20', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
     {date:'2027-03-27', kind:'obl',  title:'Новичковая',            city:'Аксай'},
+
     {date:'2027-04-03', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2027-04-11', kind:'fld',  title:'Полевая тренировка',    place:'роща СКА', time:'10:00–19:00'},
     {date:'2027-04-17', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
     {date:'2027-04-24', kind:'obl',  title:'Новичковая',            city:'Миллерово'},
+
     {date:'2027-05-15', kind:'city', title:'Городская лекция',      place:'РИНХ'},
     {date:'2027-05-22', kind:'obl',  title:'Новичковая',            city:'Таганрог'},
     {date:'2027-05-29', kind:'nov',  title:'Новичковая',            place:'РИНХ'},
